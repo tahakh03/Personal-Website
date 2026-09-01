@@ -14,10 +14,10 @@ const About = () => {
       </motion.div>
 
       <motion.p variants={fadeIn("", "", 0.1, 1)}
-      className="mt-4 text-secondary text-[17px] 
+        className="mt-4 text-secondary text-[17px] 
       max-w-3xl leading-[30px]"
-      > I am a Computer Engineering student with a minor in Artificial Intelligence, currently working as a Junior Systems Developer at MPAC. 
-      I’m passionate about building reliable, efficient software and enjoy working at the intersection of data, infrastructure, and automation. With one year left in my degree, I’m eager to keep growing my skills while contributing to impactful, real-world projects
+      > I am a Computer Engineering student with a minor in Artificial Intelligence at the University of Toronto.
+        I'm passionate about building reliable, efficient software and enjoy working at the intersection of data, infrastructure, and automation. Through my internships and projects, I've developed strong skills in backend development, cloud systems, and database optimization.
       </motion.p>
     </>
   )

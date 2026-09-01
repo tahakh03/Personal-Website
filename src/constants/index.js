@@ -130,27 +130,26 @@ const technologies = [
 const experiences = [
   {
     title: "Junior Systems Developer",
-    company_name: "Muncipal Property Assessment Corporation",
+    company_name: "Municipal Property Assessment Corporation",
     icon: mpac,
     iconBg: "#E6DEDD",
-    date: "May 2025 - Present",
+    date: "May 2025 - August 2026",
     points: [
-      "Extended Python-based ETL pipelines to support new data sources and schema updates, enabling loading of data into PostgreSQL.",
-      "Managed CI/CD pipeline using GitHub Actions and AWS to automate tests and deployment.",
-      "Worked with FastAPI to extend backend functionality by updating endpoints and integrating API logic",
-      "Developed unit tests in Python to achieve over 80% code coverage for new features",
+      "Built a distributed validation engine on AWS (Lambda, API Gateway, SQS, S3) that executed dynamic Python rules and JSON Schemas to validate 200,000+ property records, reducing manual review effort",
+      "Reduced cache initialization time by 58% by replacing sequential S3 downloads with a multithreaded Python implementation in a distributed AWS processing system",
+      "Implemented CI/CD pipelines with GitHub Actions and AWS, deploying containerized applications via ECR and ECS, which streamlined the release process and enabled faster, more reliable deployments",
+      "Developed REST APIs using FastAPI and PostgreSQL, leveraging SQLAlchemy ORM for database modeling and reliable data access across internal applications",
     ],
   },
   {
-    title: "Data Analyst Intern",
+    title: "Database Development Intern",
     company_name: "CNS Engineering",
     icon: cns,
     iconBg: "#E6DEDD",
-    date: "June 2024 - Aug 2024",
+    date: "June 2024 - Sept 2024",
     points: [
-      "Developed and optimized SQL Server stored procedures for efficient data manipulation and business logic execution using Azure Data Studio.",
-      "Implemented various SQL functions to enhance data querying and processing capabilities.",
-      "Designed and managed database tables, ensuring data integrity and performance.",
+      "Built efficient ETL pipelines using Python and SQL on Azure SQL Server",
+      "Automated data integration workflows with PyODBC, Requests, and JSON, reducing manual processes and improving scalability",
     ],
   },
 ];
