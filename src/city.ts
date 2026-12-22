@@ -1,7 +1,6 @@
 /**
- * Generates a small made-up city that fits the given size: a tilted street
- * grid, faster arterial roads, a river that only arterials cross, parks, and
- * a lake along the bottom edge.
+ * Generates a made-up city: a tilted street grid, faster arterial roads, a
+ * river that only arterials cross, open plazas, and a lake to the south.
  */
 export interface Edge {
   to: number
@@ -16,17 +15,23 @@ export interface City {
   x: number[]
   y: number[]
   edges: Edge[][]
-  parks: [number, number][][]
+  /** Position of a point given in grid columns and rows. */
+  place: (col: number, row: number) => [number, number]
+  /** Intersection at a grid position, if there is one. */
+  at: (col: number, row: number) => number | undefined
+  /** Middle of each block that can hold a building. */
+  lots: [number, number][]
   river: [number, number][]
   shore: [number, number][]
 }
 
 export const ARTERIAL_SPEED = 1.5
-const TILT = (-16.7 * Math.PI) / 180
-const ARTERIAL_EVERY = 5
+export const CELL = 26
+export const TILT = (-16.7 * Math.PI) / 180
+export const ARTERIAL_EVERY = 5
 
 /** Small seeded random generator, so the city is the same on every visit. */
-function seeded(seed: number) {
+export function seeded(seed: number) {
   return () => {
     seed = (seed + 0x6d2b79f5) | 0
     let t = Math.imul(seed ^ (seed >>> 15), 1 | seed)
@@ -37,9 +42,12 @@ function seeded(seed: number) {
 
 const mod = (n: number, m: number) => ((n % m) + m) % m
 
-export function buildCity(width: number, height: number): City {
+/** A plaza is a whole block between arterials, named by its top-left corner. */
+export type Plaza = { col: number; row: number }
+
+export function buildCity(width: number, height: number, plazas: Plaza[]): City {
   const random = seeded(11)
-  const cell = width < 520 ? 21 : 26
+  const cell = CELL
   const cos = Math.cos(TILT)
   const sin = Math.sin(TILT)
   const place = (col: number, row: number): [number, number] => [
@@ -55,16 +63,11 @@ export function buildCity(width: number, height: number): City {
   const span = Math.ceil(Math.hypot(width, height) / cell / 2) + 1
   const isArterial = (n: number) => mod(n, ARTERIAL_EVERY) === 0
 
-  // Each park removes a block of side streets between arterials.
-  const parkBlocks = [
-    { col: -9, row: -9, w: 3, h: 3 },
-    { col: -4, row: 1, w: 3, h: 2 },
-    { col: 11, row: -4, w: 3, h: 3 },
-    { col: -14, row: 6, w: 3, h: 3 },
-    { col: 1, row: -14, w: 3, h: 3 },
-  ]
-  const inPark = (col: number, row: number) =>
-    parkBlocks.some((p) => col > p.col && col < p.col + p.w && row > p.row && row < p.row + p.h)
+  const inPlaza = (col: number, row: number) =>
+    plazas.some(
+      (p) =>
+        col > p.col && col < p.col + ARTERIAL_EVERY && row > p.row && row < p.row + ARTERIAL_EVERY,
+    )
 
   const ids = new Map<string, number>()
   const x: number[] = []
@@ -83,7 +86,7 @@ export function buildCity(width: number, height: number): City {
       if (px < -cell || px > width + cell || py < -cell) continue
       if (py > shoreY(px) - cell * 0.55) continue
       if (Math.abs(px - riverX(py)) < cell * 0.95 && !isArterial(row)) continue
-      if (inPark(col, row)) continue
+      if (inPlaza(col, row)) continue
       ids.set(`${col},${row}`, x.length)
       x.push(px)
       y.push(py)
@@ -108,6 +111,16 @@ export function buildCity(width: number, height: number): City {
 
   dropIsolated(edges)
 
+  const lots: [number, number][] = []
+  for (let row = -span; row < span; row++) {
+    for (let col = -span; col < span; col++) {
+      const [px, py] = place(col + 0.5, row + 0.5)
+      if (px < 0 || px > width || py < 0 || py > shoreY(px) - cell) continue
+      if (Math.abs(px - riverX(py)) < cell * 1.35 || inPlaza(col + 0.5, row + 0.5)) continue
+      lots.push([px, py])
+    }
+  }
+
   const line = (steps: number, at: (t: number) => [number, number]) =>
     Array.from({ length: steps + 1 }, (_, i) => at(i / steps))
 
@@ -117,14 +130,11 @@ export function buildCity(width: number, height: number): City {
     x,
     y,
     edges,
-    parks: parkBlocks.map((p) => [
-      place(p.col, p.row),
-      place(p.col + p.w, p.row),
-      place(p.col + p.w, p.row + p.h),
-      place(p.col, p.row + p.h),
-    ]),
-    river: line(40, (t) => [riverX(t * height), t * height]),
-    shore: line(40, (t) => [t * width, shoreY(t * width)]),
+    place,
+    at: (col, row) => ids.get(`${col},${row}`),
+    lots,
+    river: line(80, (t) => [riverX(t * height), t * height]),
+    shore: line(80, (t) => [t * width, shoreY(t * width)]),
   }
 }
 
@@ -156,14 +166,12 @@ function dropIsolated(edges: Edge[][]) {
   for (let i = 0; i < edges.length; i++) if (group[i] !== best) edges[i] = []
 }
 
-/** Closest intersection that is on the network and inside the visible map. */
-export function nearest(city: City, px: number, py: number, margin = 14): number {
+/** Closest intersection on the network. */
+export function nearest(city: City, px: number, py: number): number {
   let best = 0
   let bestDistance = Infinity
   for (let i = 0; i < city.x.length; i++) {
     if (!city.edges[i].length) continue
-    if (city.x[i] < margin || city.x[i] > city.width - margin) continue
-    if (city.y[i] < margin * 2.4) continue
     const d = (city.x[i] - px) ** 2 + (city.y[i] - py) ** 2
     if (d < bestDistance) {
       best = i

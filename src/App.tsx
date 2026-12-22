@@ -1,137 +1,147 @@
 import type { ReactNode } from 'react'
-import RouteMap from './RouteMap'
+import CityDrive from './CityDrive'
 import { jobs, links, simulatorScores } from './content'
+import { kilometres, type StopId } from './tour'
 
-const wrap = 'mx-auto w-full max-w-6xl px-5 sm:px-8'
+const destinations: [StopId, string][] = [
+  ['map', 'Map application'],
+  ['simulators', 'Ten hidden simulators'],
+  ['funding', 'Funding recommender'],
+  ['tumour', 'Tumour classifier'],
+  ['mpac', 'MPAC'],
+  ['cns', 'CNS Engineering'],
+  ['contact', 'Contact'],
+]
 
 export default function App() {
+  const [mpac, cns] = jobs
   return (
     <>
-      <header className="grid lg:h-svh lg:max-h-[56rem] lg:min-h-[38rem] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-        <div className="flex flex-col justify-center px-5 py-14 sm:px-8 lg:py-10 lg:pr-12 lg:pl-[max(2rem,calc((100vw-72rem)/2+2rem))]">
-          <h1 className="text-[clamp(2.6rem,5.2vw,4.25rem)] leading-[0.98] font-extrabold tracking-[-0.03em]">
-            Khuwaja Muhammad Taha
-          </h1>
-          <p className="mt-6 max-w-[26ch] text-[1.45rem] leading-snug font-semibold">
-            I build backend systems, then find out why they’re slow.
-          </p>
-          <p className="mt-4 max-w-[46ch] text-muted">
-            I study Computer Engineering at the University of Toronto, with a minor in AI, and
-            graduate in May 2027. I spent 16 months at MPAC building distributed systems on AWS.
-            I’m looking for a new grad software role.
-          </p>
-          <ContactLinks className="mt-7" />
-        </div>
-        <div className="h-[34rem] lg:h-full">
-          <RouteMap />
-        </div>
-      </header>
-
-      <main>
-        <section className={`${wrap} pt-20 sm:pt-28`} aria-labelledby="projects">
-          <h2 id="projects" className="text-4xl font-extrabold tracking-[-0.02em]">Projects</h2>
-
-          <Project
-            title="Map application"
-            stack="C++, GTK, OpenStreetMap"
-            links={[['Code', 'https://github.com/tahakh03/ECE297-Xplore-Maps']]}
-          >
-            <p>
-              A desktop map of real cities, drawn from OpenStreetMap data at 45 frames per second
-              at every zoom level. It finds routes with A*, the algorithm running in the map at the
-              top of this page. That one is a small TypeScript rewrite on a city I made up.
-            </p>
-            <p>
-              The harder problem was planning a delivery run with many stops, a version of the
-              travelling salesman problem. Checking every order is hopeless, so it builds a quick
-              greedy tour first, then improves it with 2-opt swaps and simulated annealing.
-            </p>
-          </Project>
-
-          <Project title="Forecasting ten hidden simulators" stack="Python, NumPy, SciPy, C">
-            <p>
-              At the Google DeepMind x Instalily AI hackathon, each of ten systems was a black box:
-              probe it with a limited budget, then forecast 4,000 steps with no corrections. I
-              finished in the top 15 of 110.
-            </p>
-            <p>
-              General-purpose curve fitting stalled at an average of about 0.62, so I started
-              modelling what was inside each box. The power grid’s load turned out to be a
-              population of thermostats responding to price. Simulating that raised its live score
-              from 0.709 to 0.773 in one change.
-            </p>
-            <p>
-              Not everything worked. A rule I fitted to a few hospital surges lowered the live
-              score, so from then on a change shipped only if it won on runs it had not seen.
-            </p>
-            <Scores />
-          </Project>
-
-          <Project
-            title="Research funding recommender"
-            stack="Python, FastAPI, SQLModel, React, TypeScript"
-          >
-            <p>
-              My capstone matches University of Toronto faculty to funding they could apply for.
-              Four of us are building it, and I own the data side: collecting funding calls from
-              newsletters and the NSERC website, removing duplicates, and building a research
-              profile for each professor from the OpenAlex API.
-            </p>
-            <p>
-              Good matches depended on good data. I cut incomplete opportunity summaries by 45%, and
-              once the team moved the ranker from TF-IDF to BM25, far more professors got a useful
-              list.
-            </p>
-            <Faculty />
-          </Project>
-
-          <Project
-            title="Brain tumour classifier"
-            stack="Python, PyTorch"
-            links={[['Team repository', 'https://github.com/SalehMousavi/TumorClassifier']]}
-          >
-            <p>
-              A convolutional network that sorts MRI scans into glioma, meningioma, pituitary tumour
-              or no tumour, with 98% accuracy on the test set.
-            </p>
-          </Project>
+      <CityDrive />
+      {/* The gaps between stops let clicks through to the city. */}
+      <main className="pointer-events-none relative z-10 px-3 sm:px-8 lg:px-14">
+        <section id="start" className="flex min-h-svh items-center py-6">
+          <div className="stop max-w-[38rem]!">
+            <div className="sign p-6! sm:p-8!">
+              <h1 className="text-[clamp(2.4rem,6vw,4rem)] leading-[0.95] font-extrabold tracking-[-0.025em]">
+                Khuwaja Muhammad Taha
+              </h1>
+              <nav aria-label="Stops" className="mt-6 border-t-[3px] border-white pt-4">
+                <ul className="text-lg leading-tight font-semibold sm:text-xl">
+                  {destinations.map(([id, name]) => (
+                    <li key={id}>
+                      <a href={`#${id}`} className="flex justify-between gap-6 py-1.5 decoration-2 underline-offset-4 hover:underline">
+                        <span>{name}</span>
+                        <span className="tabular-nums">{kilometres[id].toFixed(1)} km</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            </div>
+            <div className="panel">
+              <p>
+                I’m a software engineer who builds backend systems, then finds out why they’re slow.
+                I graduate from Computer Engineering at the University of Toronto in May 2027 and
+                I’m looking for a new grad role. Scroll to drive.
+              </p>
+              <ContactLinks />
+            </div>
+          </div>
         </section>
 
-        <section className={`${wrap} pt-24 sm:pt-32`} aria-labelledby="experience">
-          <h2 id="experience" className="text-4xl font-extrabold tracking-[-0.02em]">Experience</h2>
-          {jobs.map((job) => (
-            <Row
-              key={job.company}
-              aside={
-                <>
-                  <h3 className="text-2xl leading-tight font-bold">{job.company}</h3>
-                  {job.full && <p className="mt-1 text-muted">{job.full}</p>}
-                  <p className="mt-3">{job.role}</p>
-                  <p className="text-muted">{job.dates}</p>
-                </>
-              }
-            >
-              <ul className="space-y-4">
-                {job.points.map((point) => <li key={point}>{point}</li>)}
-              </ul>
-            </Row>
-          ))}
-        </section>
+        <Stop id="map" title="Map application" detail="C++, GTK, OpenStreetMap">
+          <p>
+            A desktop map of real cities, drawn from OpenStreetMap data at 45 frames per second at
+            every zoom level. It finds routes with A*. So does this page: every road you’re driven
+            down was found by a small TypeScript rewrite of that search. Blue is what it looked at,
+            pink is what it chose.
+          </p>
+          <p>
+            The harder problem was a delivery run with many stops, a version of the travelling
+            salesman problem. Checking every order is hopeless, so it builds a quick greedy tour,
+            then improves it with 2-opt swaps and simulated annealing.
+          </p>
+          <A href="https://github.com/tahakh03/ECE297-Xplore-Maps">See the code</A>
+        </Stop>
+
+        <Stop id="simulators" title="Forecasting ten hidden simulators" detail="Google DeepMind x Instalily AI hackathon, top 15 of 110">
+          <p>
+            Each of ten systems was a black box: probe it with a limited budget, then forecast 4,000
+            steps with no corrections. Curve fitting stalled at an average of about 0.62, so I
+            started modelling what was inside each box.
+          </p>
+          <p>
+            The power grid’s load turned out to be a population of thermostats responding to price.
+            Simulating that raised its live score from 0.709 to 0.773 in one change. A rule I fitted
+            to a few hospital surges did the opposite, so from then on a change shipped only if it
+            won on runs it had not seen.
+          </p>
+          <Scores />
+        </Stop>
+
+        <Stop id="funding" title="Research funding recommender" detail="Capstone in Python, FastAPI, SQLModel, React, TypeScript">
+          <p>
+            It matches University of Toronto faculty to funding they could apply for. Four of us are
+            building it, and I own the data side: collecting funding calls from newsletters and the
+            NSERC website, removing duplicates, and building a research profile for each professor
+            from the OpenAlex API.
+          </p>
+          <p>
+            I cut incomplete opportunity summaries by 45%. Once the team moved the ranker from
+            TF-IDF to BM25, professors with five or more matches rose from 6 to 39 of 56. They’re
+            the ones in blue on the lawn.
+          </p>
+        </Stop>
+
+        <Stop id="tumour" title="Brain tumour classifier" detail="Python, PyTorch">
+          <p>
+            A convolutional network that sorts MRI scans into glioma, meningioma, pituitary tumour or
+            no tumour, with 98% accuracy on the test set.
+          </p>
+          <A href="https://github.com/SalehMousavi/TumorClassifier">See the team’s code</A>
+        </Stop>
+
+        {([['mpac', mpac], ['cns', cns]] as const).map(([id, job]) => (
+          <Stop key={id} id={id} title={job.company} detail={`${job.role}, ${job.dates}`}>
+            {job.points.map((point) => <p key={point}>{point}</p>)}
+          </Stop>
+        ))}
+
+        <Stop id="contact" title="You have arrived" detail="Hiring for 2027? I’d like to hear from you.">
+          <ContactLinks />
+        </Stop>
       </main>
-
-      <footer className={`${wrap} pt-28 pb-20 sm:pt-36`}>
-        <h2 className="max-w-[20ch] text-4xl leading-tight font-extrabold tracking-[-0.02em]">
-          Hiring for 2027? I’d like to hear from you.
-        </h2>
-        <ContactLinks className="mt-6" />
-      </footer>
     </>
   )
 }
 
-function ContactLinks({ className }: { className: string }) {
+function Stop({ id, title, detail, children }: {
+  id: StopId
+  title: string
+  detail: string
+  children: ReactNode
+}) {
   return (
-    <ul className={`flex flex-wrap gap-x-7 gap-y-3 text-lg font-semibold ${className}`}>
+    <section id={id} className="mt-[115svh] scroll-mt-[8svh] last:pb-[24svh]">
+      <div className="stop">
+        <div className="sign">
+          <h2 className="text-[1.75rem] leading-[1.05] font-extrabold tracking-[-0.015em] sm:text-4xl">{title}</h2>
+          <p className="mt-2 leading-snug font-medium">{detail}</p>
+        </div>
+        <div className="panel">{children}</div>
+      </div>
+    </section>
+  )
+}
+
+const A = ({ href, children }: { href: string; children: ReactNode }) => (
+  <p><a className="link font-semibold" href={href}>{children}</a></p>
+)
+
+function ContactLinks() {
+  return (
+    <ul className="flex flex-wrap gap-x-5 gap-y-3 sm:gap-x-7 sm:text-lg font-semibold">
       <li><a className="link" href={links.resume}>Resume</a></li>
       <li><a className="link" href={links.github}>GitHub</a></li>
       <li><a className="link" href={links.linkedin}>LinkedIn</a></li>
@@ -140,54 +150,19 @@ function ContactLinks({ className }: { className: string }) {
   )
 }
 
-function Row({ aside, children }: { aside: ReactNode; children: ReactNode }) {
-  return (
-    <div className="mt-10 grid gap-x-12 gap-y-5 border-t border-line pt-8 md:grid-cols-[minmax(0,4fr)_minmax(0,7fr)]">
-      <div>{aside}</div>
-      <div className="max-w-[65ch] space-y-4">{children}</div>
-    </div>
-  )
-}
-
-function Project({ title, stack, links: urls = [], children }: {
-  title: string
-  stack: string
-  links?: [label: string, url: string][]
-  children: ReactNode
-}) {
-  return (
-    <article>
-      <Row
-        aside={
-          <>
-            <h3 className="text-2xl leading-tight font-bold">{title}</h3>
-            <p className="mt-2 text-muted">{stack}</p>
-            {urls.map(([label, url]) => (
-              <p key={url} className="mt-3 font-semibold"><a className="link" href={url}>{label}</a></p>
-            ))}
-          </>
-        }
-      >
-        {children}
-      </Row>
-    </article>
-  )
-}
-
 function Scores() {
   return (
-    <figure className="pt-4">
-      <figcaption className="mb-3 font-semibold">
-        Final score for each system, out of 1, with the power grid highlighted. The average was
-        0.753.
+    <figure>
+      <figcaption className="mb-2 font-semibold">
+        Final scores out of 1, built to scale as towers outside
       </figcaption>
-      <dl className="grid grid-cols-[max-content_minmax(0,1fr)] items-center gap-x-4 gap-y-1.5 text-[0.9375rem]">
+      <dl className="grid grid-cols-[max-content_minmax(0,1fr)] items-center gap-x-4 gap-y-0.5 text-[0.9375rem]">
         {simulatorScores.map(([name, score]) => (
           <div key={name} className="contents">
             <dt>{name}</dt>
             <dd className="flex items-center gap-2 tabular-nums">
               <span
-                className={`h-3 ${name === 'Power grid' ? 'bg-route' : 'bg-explored'}`}
+                className={`h-2.5 ${name === 'Power grid' ? 'bg-route' : 'bg-explored'}`}
                 style={{ width: `calc((100% - 3rem) * ${score})` }}
               />
               {score.toFixed(2)}
@@ -195,30 +170,6 @@ function Scores() {
           </div>
         ))}
       </dl>
-    </figure>
-  )
-}
-
-function Faculty() {
-  const before = 6
-  const after = 39
-  return (
-    <figure className="pt-4">
-      <figcaption className="mb-3 font-semibold">
-        Professors with five or more matches, out of 56
-      </figcaption>
-      <div className="grid gap-6 sm:grid-cols-2">
-        {([['With TF-IDF', before], ['With BM25', after]] as const).map(([label, count]) => (
-          <div key={label}>
-            <div className="grid max-w-60 grid-cols-14 gap-1" aria-hidden="true">
-              {Array.from({ length: 56 }, (_, i) => (
-                <span key={i} className={`aspect-square rounded-full ${i < count ? 'bg-explored' : 'bg-line'}`} />
-              ))}
-            </div>
-            <p className="mt-2 text-[0.9375rem]">{label}: {count}</p>
-          </div>
-        ))}
-      </div>
     </figure>
   )
 }
