@@ -4,10 +4,17 @@ import Section, { Tags } from './Section'
 export default function Projects() {
   return (
     <Section id="projects" title="Projects">
-      <ul className="space-y-6">
+      <ul className="space-y-10">
         {projects.map((project) => (
           <li key={project.title}>
-            <article className="grid gap-x-14 gap-y-8 rounded-md border-t-[3px] border-explored bg-card p-6 shadow-[0_-14px_40px_-22px_#22b8ff] sm:p-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+            <article className="overflow-hidden rounded-md border-t-[3px] border-explored bg-card shadow-[0_-14px_40px_-22px_#22b8ff]">
+              {project.image && (
+                <figure>
+                  <img src={project.image.src} alt={project.image.alt} loading="lazy" className="h-44 w-full object-cover sm:h-64" />
+                  <figcaption className="px-6 pt-4 text-sm text-muted sm:px-10">{project.image.caption}</figcaption>
+                </figure>
+              )}
+              <div className="grid gap-x-14 gap-y-8 p-6 sm:p-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
               <div>
                 <p className="font-display text-[2.5rem] leading-none font-semibold tracking-[-0.04em] text-shadow-[0_0_26px_#22b8ff] lg:text-5xl">{project.result[0]}</p>
                 <p className="mt-3 max-w-[34ch] text-muted">{project.result[1]}</p>
@@ -26,6 +33,7 @@ export default function Projects() {
                     {project.note && <span className="text-muted">{project.note}</span>}
                   </p>
                 )}
+              </div>
               </div>
             </article>
           </li>

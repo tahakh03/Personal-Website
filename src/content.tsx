@@ -1,8 +1,11 @@
 import type { ReactNode } from 'react'
 import mpacLogo from './assets/mpac.webp'
 import cnsLogo from './assets/cns.webp'
-import mapApp from './assets/map-app-full.webp'
-import { FacultyDots, NetworkDiagram, ScoreBars } from './components/visuals'
+import mapRoute from './assets/map-route.webp'
+import mapSubway from './assets/map-subway.webp'
+import mriScans from './assets/mri-scans.webp'
+import thermostats from './assets/thermostats.webp'
+import { ConfusionMatrix, FacultyDots, ScoreBars } from './components/visuals'
 
 export const links = {
   email: 'khtaha663@gmail.com',
@@ -49,6 +52,9 @@ export interface Project {
   title: string
   /** The headline result, and what it measures. */
   result: [string, string]
+  /** Wide picture across the top of the card. */
+  image?: { src: string; alt: string; caption: string }
+  /** The data behind the result. */
   visual: ReactNode
   summary: string
   story: string[]
@@ -75,6 +81,11 @@ export const projects: Project[] = [
   {
     title: 'Forecasting ten hidden simulators',
     result: ['Top 15', 'of 110 at the Google DeepMind x Instalily AI hackathon'],
+    image: {
+      src: thermostats,
+      alt: 'Rows of blue stripes that all go dark at once, then light up again in waves',
+      caption: 'Inside my power grid model. Each row is a cooling unit, bright while it runs. When the price jumps they all switch off, then return in waves.',
+    },
     visual: <ScoreBars />,
     summary: 'Ten systems, each a black box. Probe them on a limited budget, then forecast 4,000 steps of each with no corrections.',
     story: [
@@ -87,7 +98,13 @@ export const projects: Project[] = [
   {
     title: 'Xplore Maps',
     result: ['45 fps', 'drawing whole cities, at every zoom level'],
-    visual: <img src={mapApp} alt="The Xplore Maps window showing Toronto, with a search bar and navigation controls" className="w-full rounded-md" loading="lazy" />,
+    image: { src: mapSubway, alt: 'Downtown Toronto in Xplore Maps with two subway lines drawn over it', caption: 'Downtown Toronto with the subway layer on' },
+    visual: (
+      <figure>
+        <img src={mapRoute} alt="Xplore Maps showing a route through London with a list of directions beside it" className="w-full rounded-md" loading="lazy" />
+        <figcaption className="mt-4 text-sm text-muted">A route in London, with directions</figcaption>
+      </figure>
+    ),
     summary: 'A desktop map of real cities, written in C++ on OpenStreetMap data, with search, navigation and delivery planning.',
     story: [
       'It finds the fastest route between two points with A*. The city at the top of this page runs a small TypeScript version of the same search.',
@@ -100,7 +117,8 @@ export const projects: Project[] = [
   {
     title: 'Brain tumour classifier',
     result: ['46 to 74', 'average F1 score out of 100 on unseen scans, from the baseline to our model'],
-    visual: <NetworkDiagram />,
+    image: { src: mriScans, alt: 'The same brain MRI rotated, flipped, shifted, brightened and blurred', caption: 'One scan, altered in different ways so the model had more to learn from' },
+    visual: <ConfusionMatrix />,
     summary: 'Reads an MRI scan and sorts it into glioma, meningioma, pituitary tumour or no tumour. A team project for a deep learning course.',
     story: [
       'We used transfer learning. AlexNet, already trained on everyday photos, turns each scan into features, and a small network we trained on top makes the call. The baseline was a support vector machine.',
