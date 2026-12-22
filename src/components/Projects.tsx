@@ -10,7 +10,7 @@ export default function Projects() {
             <article className="overflow-hidden rounded-md border-t-[3px] border-explored bg-card shadow-[0_-14px_40px_-22px_#22b8ff]">
               {project.image && (
                 <figure>
-                  <img src={project.image.src} alt={project.image.alt} loading="lazy" className="h-44 w-full object-cover sm:h-64" />
+                  <img src={project.image.src} alt={project.image.alt} loading="lazy" className="h-44 w-full object-cover object-left sm:h-64" />
                   <figcaption className="px-6 pt-4 text-sm text-muted sm:px-10">{project.image.caption}</figcaption>
                 </figure>
               )}

@@ -4,6 +4,7 @@ import cnsLogo from './assets/cns.webp'
 import mapRoute from './assets/map-route.webp'
 import mapSubway from './assets/map-subway.webp'
 import mriScans from './assets/mri-scans.webp'
+import opportune from './assets/opportune.webp'
 import thermostats from './assets/thermostats.webp'
 import { ConfusionMatrix, FacultyDots, ScoreBars } from './components/visuals'
 
@@ -66,8 +67,9 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    title: 'Research funding recommender',
+    title: 'Opportune, a research funding recommender',
     result: ['6 to 39', 'of 56 professors now have five or more good matches'],
+    image: { src: opportune, alt: 'Two funding calls in Opportune, each with its amount, deadline, a summary and the terms it shares with the professor’s research', caption: 'Two matches in the app. The yellow tag shows why each one was picked, and professors can rate them.' },
     visual: <FacultyDots />,
     summary: 'Matches University of Toronto professors to funding they can apply for. My capstone, built by a team of four.',
     story: [
@@ -142,7 +144,7 @@ export const education = {
   facts: [
     ['Minor', 'Artificial Intelligence Engineering'],
     ['Award', 'Dean’s Honour List, Winter 2025'],
-    ['Courses', 'Data Structures and Algorithms, Operating Systems, Computer Networks, Computer Systems Programming, Deep Learning'],
+    ['Courses', 'Data Structures and Algorithms, Operating Systems, Computer Networks, Computer Systems Programming, Deep Learning, Introduction to AI'],
   ],
 }
 
