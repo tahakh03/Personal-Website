@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react'
 import mpacLogo from './assets/mpac.webp'
 import cnsLogo from './assets/cns.webp'
-import mapApp from './assets/map-app.webp'
 import mapAppFull from './assets/map-app-full.webp'
+import RouteMap from './components/RouteMap'
 import { FacultyDots, NetworkDiagram, ScoreBars } from './components/visuals'
 
 export const links = {
@@ -16,61 +16,63 @@ export interface Project {
   title: string
   summary: string
   tags: string[]
-  /** Picture on the card. */
-  cover: ReactNode
-  /** Larger picture in the details window; the cover is reused if missing. */
-  figure?: ReactNode
+  /** Small picture beside the text. */
+  thumbnail?: ReactNode
+  /** Full-width picture under the text. */
+  feature?: ReactNode
+  /** The outcome, always visible. */
+  result: string
+  /** Opened with "Read more". */
   story: string[]
+  detail?: ReactNode
   code?: { label: string; url: string }
 }
 
 export const projects: Project[] = [
   {
     title: 'Research funding recommender',
-    summary: 'Matches University of Toronto professors to funding they can apply for. Capstone project, team of four.',
+    summary: 'Matches University of Toronto professors to funding they can apply for. My capstone, built by a team of four.',
     tags: ['Python', 'FastAPI', 'SQLModel', 'React', 'TypeScript'],
-    cover: <FacultyDots />,
+    thumbnail: <FacultyDots />,
+    result: 'Professors with five or more good matches went from 6 to 39 out of 56.',
     story: [
-      'Four of us are building this, and I own the data side: collecting funding calls from newsletters and the NSERC website, removing duplicates, and building a research profile for each professor from the OpenAlex API.',
+      'I own the data side: collecting funding calls from newsletters and the NSERC website, removing duplicates, and building a research profile for each professor from the OpenAlex API.',
       'Good matches depend on good data. I cut incomplete opportunity summaries by 45%, from 65 to 36.',
-      'Once the team moved the ranker from TF-IDF to BM25, professors with five or more matches rose from 6 to 39 out of 56.',
+      'The jump from 6 to 39 came when the team moved the ranker from TF-IDF to BM25.',
     ],
   },
   {
     title: 'Forecasting ten hidden simulators',
-    summary: 'Top 15 of 110 at the Google DeepMind x Instalily AI hackathon.',
+    summary: 'Google DeepMind x Instalily AI hackathon. Probe ten black-box systems on a limited budget, then forecast 4,000 steps of each.',
     tags: ['Python', 'NumPy', 'SciPy', 'C'],
-    cover: <ScoreBars />,
-    figure: <ScoreBars labels />,
+    thumbnail: <ScoreBars />,
+    result: 'Finished in the top 15 of 110.',
     story: [
-      'Each of ten systems was a black box: probe it with a limited budget, then forecast 4,000 steps with no corrections. General-purpose curve fitting stalled at an average score of about 0.62.',
-      'So I started modelling what was inside each box. The power grid’s load turned out to be a population of thermostats responding to price. Simulating that raised its live score from 0.709 to 0.773 in one change.',
+      'General-purpose curve fitting stalled at an average score of about 0.62, so I started modelling what was inside each box. The power grid’s load turned out to be a population of thermostats responding to price. Simulating that raised its live score from 0.709 to 0.773 in one change.',
       'Not everything worked. A rule I fitted to a few hospital surges lowered the live score, so from then on a change shipped only if it won on runs it had not seen.',
     ],
+    detail: <ScoreBars labels />,
   },
   {
     title: 'Xplore Maps',
-    summary: 'A desktop map of real cities with search, navigation and delivery route planning.',
+    summary: 'A desktop map of real cities in C++, with search, navigation and delivery route planning. The map below runs a small version of its route search on a made-up city.',
     tags: ['C++', 'GTK', 'OpenStreetMap'],
-    cover: <img src={mapApp} alt="Xplore Maps showing downtown Toronto" className="h-full w-full object-cover object-top" />,
-    figure: <img src={mapAppFull} alt="The Xplore Maps window showing Toronto, with a search bar and navigation controls" className="w-full" />,
+    feature: <RouteMap />,
+    result: 'Draws whole cities at 45 frames per second and finds the fastest route with A*.',
     story: [
-      'Draws whole cities from OpenStreetMap data at 45 frames per second, at every zoom level, and finds the fastest route between two points with A*.',
       'The harder problem was planning a delivery run with many stops, a version of the travelling salesman problem. Checking every order is hopeless, so it builds a quick greedy tour first, then improves it with 2-opt swaps and simulated annealing.',
-      'The map at the top of this page is a small TypeScript rewrite of the A* search, running on a made-up city.',
     ],
-    code: { label: 'View code', url: 'https://github.com/tahakh03/ECE297-Xplore-Maps' },
+    detail: <img src={mapAppFull} alt="The Xplore Maps window showing Toronto, with a search bar and navigation controls" className="w-full rounded-lg border border-line" loading="lazy" />,
+    code: { label: 'Code on GitHub', url: 'https://github.com/tahakh03/ECE297-Xplore-Maps' },
   },
   {
     title: 'Brain tumour classifier',
-    summary: 'A neural network that reads MRI scans, with 98% accuracy on the test set.',
+    summary: 'A neural network that sorts MRI scans into glioma, meningioma, pituitary tumour or no tumour.',
     tags: ['Python', 'PyTorch'],
-    cover: <NetworkDiagram />,
-    story: [
-      'A convolutional network with five convolutional and three pooling layers. It sorts MRI scans into glioma, meningioma, pituitary tumour or no tumour.',
-      'It reached 98% accuracy on the test set.',
-    ],
-    code: { label: 'View team repository', url: 'https://github.com/SalehMousavi/TumorClassifier' },
+    thumbnail: <NetworkDiagram />,
+    result: '98% accuracy on the test set, from five convolutional and three pooling layers.',
+    story: [],
+    code: { label: 'Team repository', url: 'https://github.com/SalehMousavi/TumorClassifier' },
   },
 ]
 
@@ -104,6 +106,13 @@ export const jobs = [
     tags: ['Python', 'SQL', 'Azure'],
   },
 ]
+
+export const education = {
+  school: 'University of Toronto',
+  degree: 'BASc, Computer Engineering',
+  dates: 'Sep 2022 – May 2027',
+  notes: 'Minor in Artificial Intelligence Engineering. Dean’s Honour List, Winter 2025.',
+}
 
 export const skills = [
   ['Languages', ['Python', 'SQL', 'TypeScript', 'JavaScript', 'C++', 'C']],

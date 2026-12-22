@@ -1,39 +1,40 @@
 import Experience from './components/Experience'
-import Hero from './components/Hero'
-import Nav from './components/Nav'
 import Projects from './components/Projects'
 import Section from './components/Section'
-import { GitHubIcon, LinkedInIcon, MailIcon } from './components/icons'
+import Sidebar from './components/Sidebar'
 import { links, skills } from './content'
 
 export default function App() {
   return (
-    <>
-      <Nav />
-      <main>
-        <Hero />
-        <Projects />
+    <div className="lg:grid lg:grid-cols-[minmax(22rem,34vw)_minmax(0,1fr)]">
+      <Sidebar />
+      <main className="max-w-[54rem] space-y-20 px-5 py-12 sm:px-10 lg:px-16 lg:py-16">
+        <section id="about" aria-label="About" className="space-y-4 text-lg leading-relaxed">
+          <p>
+            I’m a Computer Engineering student at the University of Toronto. In my 16 months at MPAC I built
+            a validation engine on AWS that checks more than 200,000 property records, and cut its
+            cache loading time by 58%.
+          </p>
+          <p>
+            I graduate in May 2027 and I’m looking for a new grad software role.{' '}
+            <a href={links.email} className="link">Email me</a> if you’re hiring.
+          </p>
+        </section>
+
         <Experience />
+        <Projects />
 
         <Section id="skills" title="Skills">
-          <dl className="grid gap-x-10 gap-y-8 grid-cols-2 lg:grid-cols-4">
+          <dl className="space-y-4">
             {skills.map(([group, items]) => (
-              <div key={group}>
-                <dt className="font-bold">{group}</dt>
-                {items.map((item) => <dd key={item} className="mt-2 text-muted">{item}</dd>)}
+              <div key={group} className="row gap-y-0.5!">
+                <dt className="text-muted">{group}</dt>
+                <dd className="font-medium">{items.join(', ')}</dd>
               </div>
             ))}
           </dl>
         </Section>
-
-        <Section id="contact" title="Get in touch" intro="I’m looking for new grad software roles starting after May 2027. Email is the quickest way to reach me.">
-          <div className="flex flex-wrap gap-2.5">
-            <a href={links.email} className="btn btn-main"><MailIcon />Email me</a>
-            <a href={links.linkedin} className="btn btn-line"><LinkedInIcon />LinkedIn</a>
-            <a href={links.github} className="btn btn-line"><GitHubIcon />GitHub</a>
-          </div>
-        </Section>
       </main>
-    </>
+    </div>
   )
 }

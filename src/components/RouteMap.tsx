@@ -38,8 +38,8 @@ export default function RouteMap() {
   const city = useMemo(() => (size ? buildCity(size.width, size.height) : null), [size])
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-line bg-card shadow-lg shadow-ink/5">
-      <div ref={frame} className="relative h-80 overflow-hidden bg-land sm:h-[26rem]">
+    <div className="overflow-hidden rounded-xl border border-line bg-card">
+      <div ref={frame} className="relative h-72 overflow-hidden bg-land sm:h-80">
         <canvas ref={canvas} className="absolute inset-0 h-full w-full" aria-hidden="true" />
         {city && controls && (
           <Planner
@@ -51,7 +51,7 @@ export default function RouteMap() {
           />
         )}
       </div>
-      <div ref={setControls} className="flex min-h-18 items-center justify-between gap-4 border-t border-line p-3 pl-4" />
+      <div ref={setControls} className="flex min-h-18 flex-wrap items-center justify-between gap-x-4 gap-y-3 border-t border-line p-3 pl-4" />
     </div>
   )
 }
@@ -64,8 +64,8 @@ function Planner({ city, canvas, controls, theme }: {
 }) {
   const [algorithm, setAlgorithm] = useState<Algorithm>('astar')
   const [trip, setTrip] = useState<Trip>(() => ({
-    from: nearest(city, city.width * 0.3, city.height * 0.6),
-    to: nearest(city, city.width * 0.84, city.height * 0.24),
+    from: nearest(city, city.width * 0.24, city.height * 0.22),
+    to: nearest(city, city.width * 0.82, city.height * 0.7),
   }))
   const dragging = useRef<End | null>(null)
 
@@ -180,7 +180,7 @@ function Planner({ city, canvas, controls, theme }: {
       </div>
       {createPortal(
         <>
-          <p aria-live="polite" className="text-sm text-muted tabular-nums">
+          <p aria-live="polite" className="min-w-56 flex-1 text-sm text-muted tabular-nums">
             <span className="font-semibold text-ink">
               {NAMES[algorithm]} checked {result.settled.length} intersections.
             </span>{' '}

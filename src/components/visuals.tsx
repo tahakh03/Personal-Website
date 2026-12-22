@@ -1,24 +1,24 @@
 /** The pictures on the project cards. Each one shows that project's real data. */
 
+const Caption = ({ children }: { children: string }) => (
+  <p className="mt-2.5 text-[0.8125rem] leading-snug text-muted">{children}</p>
+)
+
 /** 56 professors, before and after the ranker changed. */
 export function FacultyDots() {
-  const groups = [['TF-IDF', 6], ['BM25', 39]] as const
   return (
-    <div className="flex h-full flex-col justify-center gap-4 px-6 py-6">
-      <p className="text-sm font-medium text-muted">Professors with 5 or more matches, of 56</p>
-      <div className="grid grid-cols-2 gap-8">
-        {groups.map(([name, count]) => (
-          <div key={name}>
-            <div className="grid max-w-[9.5rem] grid-cols-8 gap-1.5" aria-hidden="true">
-              {Array.from({ length: 56 }, (_, i) => (
-                <span key={i} className={`aspect-square rounded-full ${i < count ? 'bg-explored' : 'bg-line'}`} />
-              ))}
-            </div>
-            <p className="mt-3 text-sm"><b className="font-semibold">{count}</b> <span className="text-muted">with {name}</span></p>
+    <figure>
+      <div className="flex gap-4" aria-hidden="true">
+        {[6, 39].map((count) => (
+          <div key={count} className="grid flex-1 grid-cols-7 gap-[3px]">
+            {Array.from({ length: 56 }, (_, i) => (
+              <span key={i} className={`aspect-square rounded-full ${i < count ? 'bg-explored' : 'bg-line'}`} />
+            ))}
           </div>
         ))}
       </div>
-    </div>
+      <Caption>Professors with 5+ matches, before and after</Caption>
+    </figure>
   )
 }
 
@@ -32,7 +32,7 @@ const scores: [string, number][] = [
 export function ScoreBars({ labels = false }: { labels?: boolean }) {
   if (labels) {
     return (
-      <div className="px-6 py-6">
+      <div>
         <p className="mb-4 text-sm font-medium text-muted">Final score for each system, out of 1</p>
         <dl className="grid grid-cols-[max-content_minmax(0,1fr)] items-center gap-x-4 gap-y-1.5 text-sm">
           {scores.map(([name, score]) => (
@@ -49,41 +49,33 @@ export function ScoreBars({ labels = false }: { labels?: boolean }) {
     )
   }
   return (
-    <div className="flex h-full flex-col px-6 pt-6">
-      <p className="text-sm font-medium text-muted">Final score for each of the ten systems</p>
-      <div className="mt-3 flex min-h-0 flex-1 items-end gap-2">
+    <figure>
+      <div className="flex h-20 items-end gap-1 border-b border-line" aria-hidden="true">
         {scores.map(([name, score]) => (
-          <div key={name} className="flex h-full flex-1 flex-col justify-end text-center" title={name}>
-            <span className="mb-1 text-xs text-muted tabular-nums">{score.toFixed(2)}</span>
-            <span className="rounded-t-md bg-explored" style={{ height: `${score * 82}%` }} />
-          </div>
+          <span key={name} className="flex-1 rounded-t-sm bg-explored" style={{ height: `${score * 100}%` }} />
         ))}
       </div>
-    </div>
+      <Caption>Final score on each system</Caption>
+    </figure>
   )
 }
 
-/** The classifier: five convolutional layers, three pooling layers, four answers. */
+/** The classifier: five convolutional layers and three pooling layers. */
 export function NetworkDiagram() {
-  const sizes = [112, 104, 78, 70, 48, 42, 36, 22]
+  const sizes = [80, 74, 56, 50, 36, 32, 26, 16]
   const pooling = [2, 4, 7]
   return (
-    <div className="flex h-full flex-col justify-center gap-4 px-6 py-6">
-      <p className="text-sm font-medium text-muted">Five convolutional layers, three pooling layers</p>
-      <div className="flex items-center gap-4">
-        <div className="flex h-32 flex-1 items-center justify-between" aria-hidden="true">
-          {sizes.map((size, i) => (
-            <span
-              key={i}
-              className={`w-[8%] rounded-md ${pooling.includes(i) ? 'bg-line' : 'bg-explored'}`}
-              style={{ height: size }}
-            />
-          ))}
-        </div>
-        <ul className="text-sm leading-7">
-          <li>Glioma</li><li>Meningioma</li><li>Pituitary</li><li>No tumour</li>
-        </ul>
+    <figure>
+      <div className="flex h-20 items-center justify-between" aria-hidden="true">
+        {sizes.map((size, i) => (
+          <span
+            key={i}
+            className={`w-[9%] rounded-sm ${pooling.includes(i) ? 'bg-muted/40' : 'bg-explored'}`}
+            style={{ height: size }}
+          />
+        ))}
       </div>
-    </div>
+      <Caption>The eight layers. Pooling is grey</Caption>
+    </figure>
   )
 }

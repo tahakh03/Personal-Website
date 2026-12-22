@@ -1,26 +1,20 @@
 import type { ReactNode } from 'react'
 
-export default function Section({ id, title, intro, children }: {
-  id: string
-  title: string
-  intro?: string
-  children: ReactNode
-}) {
+export default function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="border-t border-line py-20 sm:py-24">
-      <div className="wrap">
-        <h2 id={`${id}-title`} className="text-3xl font-bold tracking-[-0.025em] sm:text-4xl">{title}</h2>
-        {intro && <p className="mt-3 max-w-[60ch] text-lg text-muted">{intro}</p>}
-        <div className="mt-10">{children}</div>
-      </div>
+    <section id={id} aria-labelledby={`${id}-title`}>
+      <h2 id={`${id}-title`} className="mb-7 border-b border-line pb-3 text-2xl font-bold tracking-[-0.02em]">{title}</h2>
+      {children}
     </section>
   )
 }
 
 export function Tags({ items }: { items: readonly string[] }) {
   return (
-    <ul className="flex flex-wrap gap-1.5">
-      {items.map((item) => <li key={item} className="tag">{item}</li>)}
+    <ul className="flex flex-wrap gap-1.5" aria-label="Built with">
+      {items.map((item) => (
+        <li key={item} className="rounded-md bg-explored/12 px-2 py-0.5 text-[0.8125rem] font-medium text-tag">{item}</li>
+      ))}
     </ul>
   )
 }
