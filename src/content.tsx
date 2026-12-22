@@ -54,6 +54,8 @@ export interface Project {
   story: string[]
   tags: string[]
   code?: { label: string; url: string }
+  /** Shown when the source can't be public. */
+  note?: string
 }
 
 export const projects: Project[] = [
@@ -68,6 +70,7 @@ export const projects: Project[] = [
       'The jump from 6 to 39 came when the team switched the ranker from TF-IDF to BM25. The project has 181 automated tests.',
     ],
     tags: ['Python', 'FastAPI', 'SQLModel', 'BeautifulSoup', 'React', 'TypeScript'],
+    note: 'The code is private while the project is in progress.',
   },
   {
     title: 'Forecasting ten hidden simulators',
@@ -78,7 +81,8 @@ export const projects: Project[] = [
       'General-purpose curve fitting stalled at an average score of about 0.62, so I started modelling what was inside each box. The power grid’s load turned out to be a population of thermostats responding to price. Simulating that took its score from 0.71 to 0.77 in one change.',
       'Not everything worked. A rule I fitted to a few hospital surges made the live score worse, so from then on a change shipped only if it won on runs it had not seen. The final average was 0.75.',
     ],
-    tags: ['Python', 'NumPy', 'SciPy', 'C'],
+    tags: ['Python', 'NumPy', 'SciPy'],
+    code: { label: 'Code on GitHub', url: 'https://github.com/tahakh03/hidden-simulators' },
   },
   {
     title: 'Xplore Maps',
@@ -90,15 +94,17 @@ export const projects: Project[] = [
       'The harder problem was planning a delivery run with many stops, a version of the travelling salesman problem. Checking every order is hopeless, so it builds a quick greedy tour first, then improves it with 2-opt swaps and simulated annealing.',
     ],
     tags: ['C++', 'GTK', 'OpenStreetMap'],
-    code: { label: 'Code on GitHub', url: 'https://github.com/tahakh03/ECE297-Xplore-Maps' },
+    code: { label: 'Demo clips on GitHub', url: 'https://github.com/tahakh03/ECE297-Xplore-Maps' },
+    note: 'It was built for a course, so the source stays private.',
   },
   {
     title: 'Brain tumour classifier',
-    result: ['98%', 'accuracy on the test set'],
+    result: ['46 to 74', 'average F1 score out of 100 on unseen scans, from the baseline to our model'],
     visual: <NetworkDiagram />,
-    summary: 'A neural network that reads an MRI scan and sorts it into glioma, meningioma, pituitary tumour or no tumour.',
+    summary: 'Reads an MRI scan and sorts it into glioma, meningioma, pituitary tumour or no tumour. A team project for a deep learning course.',
     story: [
-      'It is a convolutional network in PyTorch: five convolutional layers pick out features, three pooling layers shrink the image between them, and the Adam optimizer trains it.',
+      'We used transfer learning. AlexNet, already trained on everyday photos, turns each scan into features, and a small network we trained on top makes the call. The baseline was a support vector machine.',
+      'It scored about 97% on validation data. We then tested it on 1,311 scans from a different dataset. The F1 score there was 74, mostly because it mistook meningiomas for healthy scans.',
     ],
     tags: ['Python', 'PyTorch'],
     code: { label: 'Team repository', url: 'https://github.com/SalehMousavi/TumorClassifier' },
@@ -106,9 +112,9 @@ export const projects: Project[] = [
 ]
 
 export const smallProjects = [
-  ['Racing game on an FPGA', 'Written in Verilog, drawn on a VGA display and played with a PS/2 keyboard.'],
-  ['Chess engine', 'Plays against you in the browser using minimax with alpha-beta pruning.'],
-  ['Premier League predictor', 'Scrapes match data and forecasts winners with scikit-learn.'],
+  ['Racing game on an FPGA', 'Written in Verilog with a partner, drawn on a VGA display and played with a PS/2 keyboard.', 'https://github.com/Sadra-Sh/241_project'],
+  ['Chess engine', 'Plays against you in the browser using minimax with alpha-beta pruning.', 'https://github.com/tahakh03/Chess-Engine'],
+  ['Premier League predictor', 'Scrapes match data and forecasts winners with scikit-learn.', 'https://github.com/tahakh03/Premier-League-Match-Predictor'],
 ]
 
 export const education = {

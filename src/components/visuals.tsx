@@ -48,10 +48,10 @@ export function ScoreBars() {
   )
 }
 
-/** The classifier: five convolutional layers and three pooling layers. */
+/** AlexNet's feature extractor: five convolutional layers and three pooling layers. */
 export function NetworkDiagram() {
   const sizes = [128, 118, 90, 80, 58, 50, 42, 26]
-  const pooling = [2, 4, 7]
+  const pooling = [1, 3, 7]
   return (
     <figure>
       <div className="flex h-32 max-w-md items-center justify-between" aria-hidden="true">
@@ -63,7 +63,7 @@ export function NetworkDiagram() {
           />
         ))}
       </div>
-      <Caption>Five convolutional layers in blue, three pooling layers in grey</Caption>
+      <Caption>AlexNet’s layers: convolution in blue, pooling in grey</Caption>
     </figure>
   )
 }

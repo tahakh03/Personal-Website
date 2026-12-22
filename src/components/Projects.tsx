@@ -20,7 +20,12 @@ export default function Projects() {
                   {project.story.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
                 </div>
                 <Tags items={project.tags} />
-                {project.code && <a href={project.code.url} className="link mt-6 inline-block">{project.code.label}</a>}
+                {(project.code || project.note) && (
+                  <p className="mt-6 flex flex-wrap gap-x-5 gap-y-2">
+                    {project.code && <a href={project.code.url} className="link">{project.code.label}</a>}
+                    {project.note && <span className="text-muted">{project.note}</span>}
+                  </p>
+                )}
               </div>
             </article>
           </li>
@@ -29,9 +34,9 @@ export default function Projects() {
 
       <h3 className="mt-16 text-2xl font-bold">Smaller projects</h3>
       <ul className="mt-6 grid gap-x-12 gap-y-6 md:grid-cols-3">
-        {smallProjects.map(([title, text]) => (
+        {smallProjects.map(([title, text, url]) => (
           <li key={title}>
-            <h4 className="font-bold">{title}</h4>
+            <h4><a href={url} className="link">{title}</a></h4>
             <p className="mt-1 text-ink/80">{text}</p>
           </li>
         ))}
