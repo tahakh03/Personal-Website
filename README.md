@@ -1,8 +1,11 @@
-# React + Vite
+# tahakh03.github.io/Personal-Website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+My portfolio. React, TypeScript and Tailwind, built with Vite.
 
-Currently, two official plugins are available:
+The map on the front page is a real A* search running in the browser:
+`src/city.ts` generates a street network, `src/search.ts` finds the route, and
+`src/RouteMap.tsx` draws it. All text lives in `src/content.ts`.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+    npm install
+    npm run dev      # local preview
+    npm run deploy   # build and publish to GitHub Pages
