@@ -12,13 +12,7 @@
     <meta property="og:url" content="https://tahakh03.github.io/Personal-Website/" />
     <meta property="og:image" content="https://tahakh03.github.io/Personal-Website/preview.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script>
-      // Set the theme before the first paint, so the page never flashes.
-      let theme
-      try { theme = localStorage.getItem('theme') } catch {}
-      document.documentElement.dataset.theme =
-        theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
-    </script>
+    <meta name="theme-color" content="#0c1033" />
   </head>
   <body>
     <div id="root"></div>

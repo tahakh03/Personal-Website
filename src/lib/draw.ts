@@ -1,93 +1,110 @@
 import type { City } from './city'
 import type { SearchResult } from './search'
 
-type Point = [number, number]
+type Ctx = CanvasRenderingContext2D
 
-export function readColours() {
-  const style = getComputedStyle(document.documentElement)
-  const get = (name: string) => style.getPropertyValue(`--${name}`).trim()
-  return {
-    land: get('land'), water: get('water'), park: get('park'), street: get('street'),
-    arterial: get('arterial'), casing: get('casing'), route: get('route'),
-    explored: get('explored'), page: get('page'),
-  }
+const NIGHT = '#0c1033'
+const WATER = '#07204d'
+
+/** A canvas the size of the city, sharp on high-density screens. */
+export function layer(city: City, scale: number, el = document.createElement('canvas')) {
+  el.width = city.width * scale
+  el.height = city.height * scale
+  const ctx = el.getContext('2d')!
+  ctx.scale(scale, scale)
+  ctx.lineCap = ctx.lineJoin = 'round'
+  return ctx
 }
-export type Colours = ReturnType<typeof readColours>
 
-function trace(ctx: CanvasRenderingContext2D, points: Point[]) {
+function trace(ctx: Ctx, points: [number, number][]) {
   ctx.beginPath()
-  points.forEach(([px, py], i) => (i ? ctx.lineTo(px, py) : ctx.moveTo(px, py)))
+  points.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)))
 }
 
-export function drawCity(ctx: CanvasRenderingContext2D, city: City, c: Colours) {
-  const { width, height } = city
-  ctx.lineCap = 'round'
-  ctx.lineJoin = 'round'
-  ctx.fillStyle = c.land
-  ctx.fillRect(0, 0, width, height)
+/** A bright line with a soft halo. Much cheaper per frame than a canvas shadow. */
+function glow(ctx: Ctx, colour: string, halo: string, width: number, spread: number) {
+  ctx.strokeStyle = halo
+  for (const [extra, alpha] of [[spread, 0.1], [spread / 2, 0.16]]) {
+    ctx.globalAlpha = alpha
+    ctx.lineWidth = width + extra
+    ctx.stroke()
+  }
+  ctx.globalAlpha = 1
+  ctx.strokeStyle = colour
+  ctx.lineWidth = width
+  ctx.stroke()
+}
 
-  ctx.fillStyle = c.park
+export function drawCity(ctx: Ctx, city: City) {
+  const { width, height, x, y } = city
+  ctx.fillStyle = NIGHT
+  ctx.fillRect(0, 0, width, height)
+  ctx.fillStyle = '#10284a'
   for (const park of city.parks) {
     trace(ctx, park)
     ctx.fill()
   }
   trace(ctx, city.river)
-  ctx.strokeStyle = c.park
-  ctx.lineWidth = 40
+  ctx.strokeStyle = WATER
+  ctx.lineWidth = 22
   ctx.stroke()
-  ctx.strokeStyle = c.water
-  ctx.lineWidth = 13
-  ctx.stroke()
-
-  ctx.fillStyle = c.water
   trace(ctx, [...city.shore, [width, height], [0, height]])
+  ctx.fillStyle = WATER
   ctx.fill()
 
-  const roads = (arterial: boolean, colour: string, lineWidth: number) => {
+  const roads = (arterial: boolean) => {
     ctx.beginPath()
     city.edges.forEach((edges, a) => {
       for (const edge of edges) {
         if (edge.to < a || edge.arterial !== arterial) continue
-        ctx.moveTo(city.x[a], city.y[a])
-        ctx.lineTo(city.x[edge.to], city.y[edge.to])
+        ctx.moveTo(x[a], y[a])
+        ctx.lineTo(x[edge.to], y[edge.to])
       }
     })
-    ctx.strokeStyle = colour
-    ctx.lineWidth = lineWidth
-    ctx.stroke()
   }
-  roads(false, c.casing, 4)
-  roads(true, c.casing, 7.5)
-  roads(false, c.street, 2.6)
-  roads(true, c.arterial, 5.5)
+  roads(false)
+  ctx.strokeStyle = '#2b3268'
+  ctx.lineWidth = 1.4
+  ctx.stroke()
+  roads(true)
+  glow(ctx, '#c8762e', '#ff9d3c', 1.8, 12)
 }
 
-/** Draws the first `count` settled intersections, and the route once done. */
-export function drawSearch(
-  ctx: CanvasRenderingContext2D, city: City, result: SearchResult, count: number, c: Colours,
-) {
-  const { x, y } = city
-  ctx.lineCap = 'round'
-  ctx.lineJoin = 'round'
+/** Adds intersections `from` up to `to` of the search to a layer. */
+export function drawExplored(ctx: Ctx, { x, y }: City, result: SearchResult, from: number, to: number) {
+  if (to <= from) return
   ctx.beginPath()
-  for (let i = 0; i < count; i++) {
+  for (let i = from; i < to; i++) {
     const node = result.settled[i]
-    const from = result.parent[node]
-    if (from === -1) continue
-    ctx.moveTo(x[from], y[from])
+    const parent = result.parent[node]
+    if (parent === -1) continue
+    ctx.moveTo(x[parent], y[parent])
     ctx.lineTo(x[node], y[node])
   }
-  ctx.strokeStyle = c.explored
-  ctx.lineWidth = 2.6
-  ctx.stroke()
+  glow(ctx, '#4fd8ff', '#22b8ff', 1.8, 9)
+}
 
-  if (count >= result.settled.length) {
-    trace(ctx, result.route.map((n): Point => [x[n], y[n]]))
-    ctx.strokeStyle = c.page
-    ctx.lineWidth = 8
-    ctx.stroke()
-    ctx.strokeStyle = c.route
-    ctx.lineWidth = 4.5
-    ctx.stroke()
+/** Draws the route up to `progress` (0 to 1). */
+export function drawRoute(ctx: Ctx, { x, y }: City, route: number[], progress: number) {
+  const reached = progress * (route.length - 1)
+  const points = route.slice(0, Math.floor(reached) + 1).map((n): [number, number] => [x[n], y[n]])
+  const next = route[Math.floor(reached) + 1]
+  if (next !== undefined) {
+    const [px, py] = points.at(-1)!
+    const part = reached % 1
+    points.push([px + (x[next] - px) * part, py + (y[next] - py) * part])
   }
+  trace(ctx, points)
+  glow(ctx, '#fff', '#ff4fa3', 3.5, 22)
+}
+
+export function drawPin(ctx: Ctx, { x, y }: City, node: number) {
+  for (const [radius, alpha] of [[20, 0.14], [13, 0.25], [6.5, 1]]) {
+    ctx.beginPath()
+    ctx.arc(x[node], y[node], radius, 0, Math.PI * 2)
+    ctx.globalAlpha = alpha
+    ctx.fillStyle = '#ff5fae'
+    ctx.fill()
+  }
+  ctx.globalAlpha = 1
 }

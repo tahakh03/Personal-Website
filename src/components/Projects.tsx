@@ -1,39 +1,38 @@
-import { projects } from '../content'
-import { ChevronIcon } from './icons'
+import { projects, smallProjects } from '../content'
 import Section, { Tags } from './Section'
 
 export default function Projects() {
   return (
     <Section id="projects" title="Projects">
-      <ul className="space-y-14">
+      <ul className="space-y-6">
         {projects.map((project) => (
           <li key={project.title}>
-            <article className={project.thumbnail ? 'row' : ''}>
-              {project.thumbnail && <div className="max-w-44 pt-1.5">{project.thumbnail}</div>}
+            <article className="grid gap-x-14 gap-y-8 rounded-md border-t-[3px] border-explored bg-card p-6 shadow-[0_-14px_40px_-22px_#22b8ff] sm:p-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
               <div>
-                <h3 className="text-lg leading-snug font-bold">{project.title}</h3>
-                <p className="mt-1">{project.summary}</p>
-                <p className="mt-2 font-semibold">{project.result}</p>
-                {project.feature && <div className="mt-5">{project.feature}</div>}
-                <div className="mt-4"><Tags items={project.tags} /></div>
-                <div className="mt-3 flex flex-wrap items-start gap-x-6 gap-y-2">
-                  {project.code && <a href={project.code.url} className="link py-1">{project.code.label}</a>}
-                  {project.story.length > 0 && (
-                    <details className="group open:w-full">
-                      <summary className="inline-flex items-center gap-1 py-1 font-semibold">
-                        <span className="group-open:hidden">Read more</span>
-                        <span className="hidden group-open:inline">Show less</span>
-                        <span className="text-explored transition-transform group-open:rotate-180"><ChevronIcon /></span>
-                      </summary>
-                      <div className="mt-2 space-y-4 border-l-2 border-line pl-5">
-                        {project.story.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-                        {project.detail}
-                      </div>
-                    </details>
-                  )}
+                <p className="font-display text-[2.5rem] leading-none font-semibold tracking-[-0.04em] text-shadow-[0_0_26px_#22b8ff] lg:text-5xl">{project.result[0]}</p>
+                <p className="mt-3 max-w-[34ch] text-muted">{project.result[1]}</p>
+                <div className="mt-8">{project.visual}</div>
+              </div>
+              <div>
+                <h3 className="text-2xl leading-tight font-bold">{project.title}</h3>
+                <p className="mt-3 text-lg">{project.summary}</p>
+                <div className="mt-4 space-y-4 text-ink/80">
+                  {project.story.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
                 </div>
+                <Tags items={project.tags} />
+                {project.code && <a href={project.code.url} className="link mt-6 inline-block">{project.code.label}</a>}
               </div>
             </article>
+          </li>
+        ))}
+      </ul>
+
+      <h3 className="mt-16 text-2xl font-bold">Smaller projects</h3>
+      <ul className="mt-6 grid gap-x-12 gap-y-6 md:grid-cols-3">
+        {smallProjects.map(([title, text]) => (
+          <li key={title}>
+            <h4 className="font-bold">{title}</h4>
+            <p className="mt-1 text-ink/80">{text}</p>
           </li>
         ))}
       </ul>

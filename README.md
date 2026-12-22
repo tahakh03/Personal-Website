@@ -4,7 +4,7 @@ My portfolio. React, TypeScript and Tailwind, built with Vite.
 
 - `src/content.tsx` holds all the text: projects, experience, skills, links
 - `src/components/` has one file per section of the page
-- `src/lib/` is the A* search behind the map at the top
+- `src/lib/` builds the city at the top of the page, searches it (A* and Dijkstra) and draws it
 
 Commands:
 

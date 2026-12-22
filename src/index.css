@@ -1,90 +1,45 @@
 @import 'tailwindcss';
 
-:root {
-  --panel: #0f3a4b;
-  --page: #fbfcfc;
-  --card: #ffffff;
-  --soft: #edf1f3;
-  --line: #dfe5e9;
-  --ink: #15212a;
-  --muted: #566773;
-  --tag: #1a5c86;
-  --route: #c4206f;
-  --explored: #2b86bd;
-  --land: #e9eeee;
-  --water: #a8d2e6;
-  --park: #cbe3c6;
-  --street: #ffffff;
-  --arterial: #ffffff;
-  --casing: #cdd7da;
-}
-
-[data-theme='dark'] {
-  color-scheme: dark;
-  --panel: #12323f;
-  --page: #0e191f;
-  --card: #15242c;
-  --soft: #22313c;
-  --line: #2b3b47;
-  --ink: #edf2f5;
-  --muted: #a1b1bc;
-  --tag: #8fcbee;
-  --route: #ff74b1;
-  --explored: #58b1e4;
-  --land: #1b2c38;
-  --water: #123f58;
-  --park: #20403a;
-  --street: #334856;
-  --arterial: #4a6373;
-  --casing: #1b2c38;
-}
-
-@theme inline {
+@theme {
   --font-sans: 'Hanken Grotesk Variable', system-ui, sans-serif;
-  --color-panel: var(--panel);
-  --color-signal: #ffd25e;
-  --color-page: var(--page);
-  --color-card: var(--card);
-  --color-soft: var(--soft);
-  --color-line: var(--line);
-  --color-ink: var(--ink);
-  --color-muted: var(--muted);
-  --color-tag: var(--tag);
-  --color-route: var(--route);
-  --color-explored: var(--explored);
-  --color-land: var(--land);
+  --font-display: 'Unbounded Variable', 'Hanken Grotesk Variable', sans-serif;
+  --color-page: #0c1033;
+  --color-card: #151b4c;
+  --color-line: #343c7c;
+  --color-ink: #eef0ff;
+  --color-muted: #a9aee0;
+  --color-explored: #4fd8ff; /* the search */
+  --color-route: #ff5fae; /* the route it finds */
+  --color-lamp: #ffb469; /* street lights */
+  --color-road: #c8762e;
 }
 
 @layer base {
-  html { scroll-padding-top: 4.5rem; }
-  @media (min-width: 1024px) { html { scroll-padding-top: 3rem; } }
-  body {
-    background: var(--page);
-    color: var(--ink);
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-  }
+  :root { color-scheme: dark; --edge: clamp(1.25rem, 5vw, 4.5rem); }
+  html { background: var(--color-page); }
+  body { color: var(--color-ink); font-size: 1.0625rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
   h1, h2, h3 { text-wrap: balance; }
-  p { text-wrap: pretty; }
+  p, dd { text-wrap: pretty; }
   button { cursor: pointer; }
-  :focus-visible { outline: 2px solid var(--explored); outline-offset: 2px; }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
+  :focus-visible { outline: 2px solid var(--color-explored); outline-offset: 3px; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 }
 
 @layer components {
+  .wrap { width: 100%; max-width: 86rem; margin-inline: auto; padding-inline: var(--edge); }
+
   .link {
-    font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px;
-    text-underline-offset: 0.25em; text-decoration-color: var(--explored);
+    font-weight: 600; text-decoration: underline; text-decoration-color: var(--color-explored);
+    text-decoration-thickness: 2px; text-underline-offset: 0.3em;
   }
-  .link:hover { text-decoration-thickness: 2px; }
+  .link:hover { color: var(--color-explored); }
 
-  /* A row: a narrow column for dates or a picture, then the text. */
-  .row { display: grid; gap: 0.75rem 2rem; }
-  @media (min-width: 640px) { .row { grid-template-columns: 9rem minmax(0, 1fr); } }
-
-  summary { list-style: none; cursor: pointer; }
-  summary::-webkit-details-marker { display: none; }
+  /* Darkens the city behind the text. */
+  .hero-shade { background: linear-gradient(0deg, var(--color-page) 22%, rgb(12 16 51 / 0.72) 50%, transparent 78%); }
+  @media (min-width: 1024px) {
+    .hero-shade {
+      background: linear-gradient(90deg, var(--color-page) 8%, rgb(12 16 51 / 0.8) 32%, transparent 60%),
+        linear-gradient(0deg, var(--color-page) 4%, transparent 24%);
+    }
+  }
 }
