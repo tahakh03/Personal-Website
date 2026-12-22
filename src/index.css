@@ -1,80 +1,93 @@
 @import 'tailwindcss';
 
-/* Road-sign green and white for the signs, map colours for everything else. */
 :root {
-  --page: #ffffff;
-  --ink: #17262f;
-  --route: #c01a6b;
-  --explored: #1f7fc4;
-  --sky: #d9e8ee;
-  --sign: #0a6b4b;
+  --page: #f8fafb;
+  --card: #ffffff;
+  --soft: #edf1f3;
+  --line: #dfe5e9;
+  --ink: #15212a;
+  --muted: #566773;
+  --route: #c4206f;
+  --explored: #2b86bd;
+  --land: #e9eeee;
+  --water: #a8d2e6;
+  --park: #cbe3c6;
+  --street: #ffffff;
+  --arterial: #ffffff;
+  --casing: #cdd7da;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --page: #14222c;
-    --ink: #e8eff3;
-    --route: #ff74b1;
-    --explored: #48b4f5;
-    --sky: #0d1922;
-    --sign: #0b6549;
-  }
+[data-theme='dark'] {
+  color-scheme: dark;
+  --page: #111b23;
+  --card: #18252f;
+  --soft: #22313c;
+  --line: #2b3b47;
+  --ink: #edf2f5;
+  --muted: #a1b1bc;
+  --route: #ff74b1;
+  --explored: #58b1e4;
+  --land: #1b2c38;
+  --water: #123f58;
+  --park: #20403a;
+  --street: #334856;
+  --arterial: #4a6373;
+  --casing: #1b2c38;
 }
 
 @theme inline {
-  --font-sans: 'Overpass Variable', system-ui, sans-serif;
+  --font-sans: 'Hanken Grotesk Variable', system-ui, sans-serif;
   --color-page: var(--page);
+  --color-card: var(--card);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
   --color-route: var(--route);
   --color-explored: var(--explored);
+  --color-land: var(--land);
 }
 
 @layer base {
-  html { background: var(--sky); }
+  html { scroll-padding-top: 6rem; }
   body {
+    background: var(--page);
     color: var(--ink);
-    font-size: 1.0625rem;
-    line-height: 1.55;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
-  h1, h2 { text-wrap: balance; }
+  h1, h2, h3 { text-wrap: balance; }
   p { text-wrap: pretty; }
-  :focus-visible {
-    outline: 3px solid var(--explored);
-    outline-offset: 3px;
-    border-radius: 3px;
-  }
-  .sign :focus-visible { outline-color: #fff; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--explored); outline-offset: 2px; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
+  dialog[open] { animation: open 0.18s ease-out; }
+  @keyframes open { from { opacity: 0; transform: translateY(8px); } }
 }
 
 @layer components {
-  .stop { width: 100%; max-width: 33rem; pointer-events: auto; }
+  .wrap { width: 100%; max-width: 70rem; margin-inline: auto; padding-inline: 1.25rem; }
+  @media (min-width: 640px) { .wrap { padding-inline: 2rem; } }
 
-  /* A highway guide sign: white line set in from the edge. */
-  .sign {
-    position: relative;
-    background: var(--sign);
-    color: #fff;
-    border-radius: 16px;
-    padding: 1.5rem 1.6rem 1.35rem;
-    box-shadow: inset 0 0 0 5px var(--sign), inset 0 0 0 8px #fff;
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    height: 2.75rem; padding-inline: 1.1rem; border-radius: 0.625rem;
+    font-weight: 600; font-size: 0.9375rem; white-space: nowrap;
+    transition: background-color 0.15s, border-color 0.15s, opacity 0.15s;
   }
-  .panel {
-    background: var(--page);
-    border-radius: 10px;
-    margin-top: 6px;
-    padding: 1.35rem 1.6rem 1.45rem;
-  }
-  .panel > * + * { margin-top: 0.9rem; }
+  .btn-main { background: var(--ink); color: var(--page); }
+  .btn-main:hover { opacity: 0.86; }
+  .btn-line { background: var(--card); border: 1px solid var(--line); }
+  .btn-line:hover { border-color: var(--muted); }
+  .btn-icon { width: 2.75rem; padding: 0; }
 
-  .link {
-    text-decoration: underline;
-    text-decoration-color: var(--route);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 5px;
+  .tag {
+    background: var(--soft); color: var(--muted); border-radius: 0.375rem;
+    padding: 0.15rem 0.55rem; font-size: 0.8125rem; font-weight: 500; white-space: nowrap;
   }
-  .link:hover { color: var(--route); }
 }
+
+dialog::backdrop { background: rgb(10 18 24 / 0.55); backdrop-filter: blur(3px); }

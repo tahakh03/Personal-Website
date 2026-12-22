@@ -2,14 +2,11 @@
 
 My portfolio. React, TypeScript and Tailwind, built with Vite.
 
-The page is a drive through a made-up city. Scrolling moves the car, and every
-road it takes is found by A* running in the browser.
+- `src/content.tsx` holds all the text: projects, experience, skills, links
+- `src/components/` has one file per section of the page
+- `src/lib/` is the A* search behind the map at the top
 
-- `src/city.ts` generates the street network
-- `src/search.ts` is A* and Dijkstra
-- `src/tour.ts` places the stops and links them with A*
-- `src/world.ts` draws it all in 3D with three.js
-- `src/App.tsx` and `src/content.ts` hold the text
+Commands:
 
     npm install
     npm run dev      # local preview
