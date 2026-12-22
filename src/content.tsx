@@ -23,6 +23,7 @@ export const jobs = [
     dates: 'May 2025 – Aug 2026',
     place: 'Pickering, Ontario',
     logo: mpacLogo,
+    logoFills: true,
     summary:
       'I spent 16 months on the systems that check and move property data. The largest piece was a validation engine that tests more than 200,000 property records against rules the team can change without rewriting the engine.',
     points: [
@@ -40,6 +41,7 @@ export const jobs = [
     dates: 'Jun 2024 – Sep 2024',
     place: 'Remote',
     logo: cnsLogo,
+    logoFills: false,
     summary: 'A summer spent getting data out of different sources and into one database, automatically.',
     points: [
       ['ETL pipelines', 'Written in Python and SQL, loading data into Azure SQL Server.'],

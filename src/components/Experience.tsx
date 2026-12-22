@@ -10,9 +10,9 @@ export default function Experience() {
             <Stop
               aside={
                 <div className="flex items-center gap-4 md:block">
-                  {/* Logos are drawn for white backgrounds. */}
-                  <div className="grid h-14 w-24 shrink-0 place-items-center rounded-md bg-white p-2.5 md:mb-4">
-                    <img src={job.logo} alt="" className="max-h-full max-w-full" />
+                  {/* White shows behind logos that have no background of their own. */}
+                  <div className={`grid h-14 w-24 shrink-0 place-items-center overflow-hidden rounded-md md:mb-4 ${job.logoFills ? '' : 'bg-white'}`}>
+                    <img src={job.logo} alt="" className={job.logoFills ? 'size-full object-cover' : 'max-h-9 max-w-19'} />
                   </div>
                   <p className="text-muted"><span className="font-semibold text-ink">{job.dates}</span><br />{job.place}</p>
                 </div>
